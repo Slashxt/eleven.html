@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>eleven.fyi</title>
+    <style>
+        /* Base Environment */
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #000000;
+            color: #ffffff;
+            /* Wide font stack */
+            font-family: "Arial Black", "Gadget", sans-serif;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Top Left - Wide/Bold Text */
+        #logo {
+            position: fixed;
+            top: 40px;
+            left: 40px;
+            font-size: 2.5rem;
+            font-weight: 900;
+            letter-spacing: -2px;
+            /* Mimicking the wide cinematic look */
+            transform: scaleX(1.4);
+            transform-origin: left;
+            opacity: 1;
+        }
+
+        /* Animated Translucent Book */
+        .stage {
+            perspective: 1200px;
+            cursor: pointer;
+        }
+
+        .book {
+            width: 200px;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.08); /* Translucent */
+            border: 1px solid rgba(255, 255, 255, 0.4); /* High visibility border */
+            border-radius: 4px 15px 15px 4px;
+            backdrop-filter: blur(12px);
+            
+            /* Glow to prevent 'black screen' blending */
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.1);
+            
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            
+            /* Floating and Tilt Animation */
+            animation: floatAndGlow 5s ease-in-out infinite;
+            transition: box-shadow 0.3s ease;
+        }
+
+        .book:hover {
+            box-shadow: 0 0 50px rgba(255, 255, 255, 0.25);
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        @keyframes floatAndGlow {
+            0%, 100% { 
+                transform: translateY(0) rotateY(-10deg); 
+                box-shadow: 0 0 20px rgba(255, 255, 255, 0.05);
+            }
+            50% { 
+                transform: translateY(-25px) rotateY(10deg); 
+                box-shadow: 0 0 40px rgba(255, 255, 255, 0.15);
+            }
+        }
+
+        /* Book Spine Detail */
+        .book::before {
+            content: '';
+            position: absolute;
+            left: 15px;
+            top: 0;
+            width: 1px;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Waitlist Modal Interface */
+        #overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.96);
+            z-index: 1000;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s ease-out forwards;
+        }
+
+        .form-content {
+            width: 340px;
+            text-align: center;
+        }
+
+        h2 {
+            font-size: 2rem;
+            transform: scaleX(1.3);
+            margin-bottom: 30px;
+            letter-spacing: 2px;
+        }
+
+        input {
+            width: 100%;
+            padding: 18px;
+            margin-bottom: 12px;
+            background: #0d0d0d;
+            border: 1px solid #333;
+            color: #fff;
+            font-family: 'Courier New', Courier, monospace;
+            box-sizing: border-box;
+            outline: none;
+        }
+
+        input:focus { border-color: #777; }
+
+        button {
+            width: 100%;
+            padding: 18px;
+            background: #ffffff;
+            color: #000000;
+            border: none;
+            font-weight: 900;
+            cursor: pointer;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .close-btn {
+            margin-top: 30px;
+            font-size: 0.7rem;
+            color: #555;
+            cursor: pointer;
+            letter-spacing: 3px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="logo">/eleven</div>
+
+    <div class="stage" onclick="toggleWaitlist(true)">
+        <div class="book">
+            <span style="font-size: 0.6rem; letter-spacing: 5px; opacity: 0.4;">ENTER</span>
+        </div>
+    </div>
+
+    <div id="overlay">
+        <div class="form-content">
+            <h2>WAITLIST</h2>
+            <input type="email" placeholder="EMAIL_ADDRESS" spellcheck="false">
+            <input type="password" placeholder="ACCESS_KEY">
+            <button onclick="alert('Access Requested.')">SUBMIT</button>
+            <div class="close-btn" onclick="toggleWaitlist(false)">[ ESCAPE_SYSTEM ]</div>
+        </div>
+    </div>
+
+    <script>
+        function toggleWaitlist(isOpen) {
+            const modal = document.getElementById('overlay');
+            modal.style.display = isOpen ? 'flex' : 'none';
+        }
+
+        // Close on 'Esc' key for terminal feel
+        document.addEventListener('keydown', (e) => {
+            if (e.key === "Escape") toggleWaitlist(false);
+        });
+    </script>
+</body>
+</html>
